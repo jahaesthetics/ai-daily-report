@@ -1,0 +1,6 @@
+# Расписание для сервера. Время сервера должно быть ташкентским:
+#   sudo timedatectl set-timezone Asia/Tashkent
+# Установка: crontab -e, затем вставить строки ниже.
+0 9 * * *    cd /opt/ai-daily-report && .venv/bin/python daily_report.py shop     >> data/cron.log 2>&1
+0 21 * * *   cd /opt/ai-daily-report && .venv/bin/python daily_report.py expenses >> data/cron.log 2>&1
+*/5 * * * *  cd /opt/ai-daily-report && .venv/bin/python watchdog.py              >> data/cron.log 2>&1

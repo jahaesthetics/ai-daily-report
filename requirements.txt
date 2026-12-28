@@ -1,0 +1,5 @@
+anthropic>=2.25,<3
+requests>=2.34,<3
+python-dotenv>=1.0,<2
+tzdata
+pytest>=8

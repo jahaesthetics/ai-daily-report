@@ -1,0 +1,16 @@
+# Держит бота включённым: после сбоя или перезагрузки сервер запустит его сам.
+# Скопировать в /etc/systemd/system/, затем: sudo systemctl enable --now report-bot
+[Unit]
+Description=Telegram expense bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=reportbot
+WorkingDirectory=/opt/ai-daily-report
+ExecStart=/opt/ai-daily-report/.venv/bin/python -u bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
